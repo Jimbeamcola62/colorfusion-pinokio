@@ -1,0 +1,37 @@
+{
+  "name": "ColorFusion-XL",
+  "version": "1.0.0",
+  "description": "ColorFusion-XL Video Colorization (PAL-stabil, RTX3080-optimiert)",
+  "scripts": {
+    "install": [
+      "python -m venv venv",
+      "venv/bin/pip install --upgrade pip",
+      "venv/bin/pip install torch torchvision torchaudio --index-url https://download.pytorch.org/whl/cu118",
+      "venv/bin/pip install opencv-python numpy tqdm pillow",
+      "venv/bin/pip install git+https://github.com/ColorfulVision/ColorFusion-XL.git"
+    ],
+    "run": [
+      "venv/bin/python run.py --input \"$INPUT\" --output \"$OUTPUT\" --fps original --preset pal --ref \"$REF\""
+    ]
+  },
+  "inputs": {
+    "INPUT": {
+      "type": "file",
+      "label": "Input Video",
+      "extensions": [".mp4", ".mov", ".avi"]
+    },
+    "REF": {
+      "type": "file",
+      "label": "Optional Reference Image",
+      "extensions": [".jpg", ".png"],
+      "optional": true
+    }
+  },
+  "outputs": {
+    "OUTPUT": {
+      "type": "file",
+      "label": "Colorized Video",
+      "path": "$INPUT_DIR/${INPUT_NAME}_colorized.mp4"
+    }
+  }
+}
